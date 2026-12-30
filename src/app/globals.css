@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@theme {
+  --color-paper: #faf5e7;
+  --color-ink: #183b31;
+  --color-gold: #e6c689;
+  --color-muted: #636353;
+  --color-brass: #835a27;
+  --color-line: #d7cbb0;
+  --color-sage: #e5e9d8;
+  --color-red: #913e31;
+  --color-tan: #f0e6d0;
+  --font-sans: "Noto Sans KR", sans-serif;
+  --font-display: "DM Serif Display",serif;
+  --font-tag: "Manrope", sans-serif;
+}
+@layer base {
+  * { @apply border-line; }
+  body { @apply bg-paper text-ink text-sm break-keep; overflow-wrap:anywhere }
+  #root { @apply flex flex-col min-h-dvh }
+  button, a, select { cursor:pointer }
+  a:hover:not(.btn), button:hover:not(.btn) { text-decoration: underline; text-underline-offset:4px }
+  :focus-visible { outline: 3px solid #ae7832; outline-offset: 3px }
+  input:not([type=file]), select { @apply block w-full min-w-0 border-b py-3 text-base font-medium text-ink lg:text-lg; }
+  input[type=date] { appearance:none }
+  ::placeholder { color: var(--color-muted); opacity: 1 }
+  h2 { @apply text-lg font-bold lg:text-[22px] }
+  [role=alert] { @apply my-3 text-red }
+  ::selection { @apply bg-ink text-paper }
+}
+@layer components {
+  .herbarium {
+    mask-image: linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),
+                linear-gradient(to bottom,transparent,#000 1.5%,#000 98.5%,transparent);
+    mask-composite: intersect;
+  }
+  .book-cover, .book-header::before {
+    background: var(--color-ink) url('/pattern.png') center / 430px auto repeat;
+  }
+  .book-cover { padding: clamp(20px, 5vw, 84px); }
+  .book-cover > div { background: var(--color-ink); padding-block: 2rem; }
+  .book-header::before {
+    content: '';
+    display: block;
+    height: 18px;
+    background-size: 245px;
+    border-bottom: 1px solid var(--color-gold);
+  }
+  @media (min-width:64rem) {
+    .book-header { position: relative; isolation:isolate; }
+    .book-header::before {
+      position:absolute;
+      z-index:-1;
+      inset:0;
+      height:100%;
+      background-size:390px;
+      mask-image:linear-gradient(to right,transparent 30%,black 52%,black 65%,transparent 81%);
+    }
+    .book-header nav { background:var(--color-ink); padding-right:1.5rem; }
+  }
+  .wrap { @apply w-[calc(100%-3rem)] max-w-[680px] mx-auto lg:w-[88%] lg:max-w-[1264px] }
+  .italic-type { font-family: Fraunces,serif; font-style: italic }
+  .font-tag { font-weight:800 }
+  .split { @apply grid gap-8 pt-6 pb-8 lg:grid-cols-[42.5%_1fr] lg:gap-[7%] lg:py-[57px] lg:min-h-[739px] }
+  .split > :first-child { @apply lg:border-r lg:pr-[17%] }
+  .split > * { @apply min-w-0 }
+  .stack { @apply flex flex-col gap-6 lg:justify-between lg:gap-7 }
+  .btn { @apply flex min-h-[52px] cursor-pointer items-center justify-center rounded-[9px] px-3 text-[15px] font-bold bg-ink text-paper transition-colors hover:bg-[#315844] }
+  .soft { @apply bg-sage text-ink hover:bg-[#d6dec2] }
+  .outline-btn { @apply border text-ink bg-transparent hover:bg-tan }
+  .danger { @apply bg-red hover:bg-[#752f26] }
+  .actions { @apply flex flex-col-reverse gap-3 lg:grid lg:grid-cols-[1fr_2fr] }
+  .muted { @apply text-muted text-sm lg:text-base leading-relaxed }
+  .choices { @apply flex gap-3 }
+  .choices > * { @apply flex-1 }
+  .hero { @apply relative flex items-center justify-between py-4 lg:h-[236px] lg:border-b }
+  .plate { @apply grid items-center grid-cols-[42%_1fr] gap-[5%] py-4 border-b min-h-[181px] lg:min-h-[390px] lg:py-0 lg:border-b-0 lg:grid-cols-[51%_1fr] }
+  .plate:nth-child(odd) { @apply lg:pr-[7%] }
+  .plate:nth-child(even) { @apply lg:border-l lg:pl-[7%] }
+  .plate:nth-child(n+3) { @apply lg:border-t }
+}
+

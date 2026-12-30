@@ -1,0 +1,5 @@
+node_modules/
+.next/
+.test-output/
+
+.impeccable/hook.cache.json

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "extensions": {
+    "motion": [],
+    "shadows": [],
+    "typographyMeta": {
+      "display": {
+        "purpose": "식물 기록장 표지와 영문 제목",
+        "displayName": "DM Serif Display"
+      }
+    }
+  },
+  "generatedAt": "2026-12-15T07:40:44.7218540Z",
+  "title": "Plant Diary"
+}

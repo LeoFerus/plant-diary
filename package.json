@@ -1,0 +1,26 @@
+{
+  "name": "plant-diary",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 5173",
+    "build": "next build",
+    "start": "next start -p 5173",
+    "test": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "@fontsource/dm-serif-display": "^5.2.0",
+    "@fontsource/fraunces": "^5.2.0",
+    "@fontsource/manrope": "^5.2.0",
+    "@fontsource/noto-sans-kr": "^5.2.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "idb-keyval": "^6.2.2",
+    "next": "^16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
